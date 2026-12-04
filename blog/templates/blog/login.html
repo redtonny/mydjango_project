@@ -4,9 +4,9 @@
  <form method="POST">
     {% csrf_token %}
     {{form}}
-    <button type="submit" class="btn">Register</button>
+    <button type="submit" class="btn">Login</button>
  </form>
 
-  If you don't already have an account <a href="/register">Register</a> for one.
+  If you don't already have an account <a href="{% url 'blog:register' %}">Register</a> for one.
 
 {% endblock %}

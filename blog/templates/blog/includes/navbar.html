@@ -1,14 +1,19 @@
 <nav>
     <div class="nav-wrapper">
-      <a href="/" class="brand-logo">Tutorial</a>
+      <a href="{% url 'blog:index' %}" class="brand-logo">Tutorial</a>
       <ul id="nav-mobile" class="right hide-on-med-and-down">
-        <li><a href="/">Home</a></li>
+        <li><a href="{% url 'blog:index' %}">Home</a></li>
         {% if user.is_authenticated %}
-          <li><a href="/account">{{user.username}}</a></li>
-          <li><a href="/logout">Logout</a></li>
+          <li><span style="padding: 0 15px;">{{user.username}}</span></li>
+          <li>
+            <form method="post" action="{% url 'blog:logout' %}" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn-flat white-text">Logout</button>
+            </form>
+          </li>
         {% else %}
-          <li><a href="/register">Register</a></li>
-          <li><a href="/login">Login</a></li>
+          <li><a href="{% url 'blog:register' %}">Register</a></li>
+          <li><a href="{% url 'blog:login' %}">Login</a></li>
         {% endif%}
       </ul>
     </div>
