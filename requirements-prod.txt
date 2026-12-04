@@ -1,0 +1,9 @@
+# Dépendances de production (installer avec : pip install -r requirements-prod.txt)
+# Aucun de ces serveurs n'est utilisé par le code : choisir celui du déploiement.
+-r requirements.txt
+
+# Serveur WSGI (dépend de fcntl : non disponible sous Windows)
+gunicorn>=27.0,<28 ; sys_platform != "win32"
+# Serveurs ASGI
+uvicorn[standard]>=0.55,<0.56
+daphne>=4.2,<5

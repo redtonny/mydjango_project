@@ -1,19 +1,23 @@
-# Environnement virtuel
+# Environnements virtuels
 venv/
+.venv/
 
 # Fichiers compilés
 __pycache__/
-.settings.py
+*.py[cod]
 
-# fichiers sqlite
+# Bases SQLite locales
 *.sqlite3
 
-# dossier django cache
+# Fichiers statiques collectés (collectstatic)
+staticfiles/
+
+# Journaux
 *.log
+
+# Secrets
+.env
 
 # IDE
 .vscode/
 .idea/
-
-
-.env/
